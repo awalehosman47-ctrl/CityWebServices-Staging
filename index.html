@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://*.supabase.co; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+  <title>Smile Dental Clinic — Appointment Management</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./config.js" defer></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="brand">CWS <span>City Web Services</span></div><span class="environment">Staging · SMS simulation only</span></header>
+  <main>
+    <div id="notice" class="notice" role="status" aria-live="polite">Checking configuration…</div>
+    <section id="login" class="panel login" hidden>
+      <h1>Staff sign in</h1><p>Access your clinic's appointment queue using Supabase Auth.</p>
+      <form id="login-form">
+        <label>Email<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Sign in</button>
+      </form>
+      <p><a id="account-link" hidden>Accept an invitation or reset your password in the clinic portal</a></p>
+      <p class="muted">Sessions stay in this tab's memory. Reloading requires a new sign-in.</p>
+    </section>
+    <section id="workspace" hidden>
+      <div class="heading"><div><p class="eyebrow">Clinic operations</p><h1 id="clinic-title">Smile Dental Clinic</h1><p>Appointment Management</p></div><div class="toolbar"><button id="refresh" class="secondary">Refresh</button><button id="signout" class="secondary">Sign out</button></div></div>
+      <div class="clinic-bar"><label>Clinic<select id="clinic-select" aria-label="Select clinic"></select></label><span id="account-name"></span><a id="portal-link" hidden>Account settings</a></div>
+      <div class="stats" aria-label="Appointment totals"><div class="stat"><span>Pending</span><strong id="pending-count">—</strong></div><div class="stat"><span>Done</span><strong id="completed-count">—</strong></div><div class="stat"><span>No Show</span><strong id="no-show-count">—</strong></div></div>
+      <section class="panel">
+        <div class="section-heading"><h2>Appointment Management</h2><button id="add-toggle" aria-expanded="false" aria-controls="add-form">Add appointment</button></div>
+        <form id="add-form" class="add-form" hidden>
+          <label>Appointment reference<input name="external_ref" required maxlength="100" placeholder="Practice software reference"></label>
+          <label>Appointment date and time<input name="starts_at" type="datetime-local" required></label>
+          <label>SMS phone (E.164)<input name="phone" type="tel" autocomplete="off" placeholder="+447700900123" pattern="\+[1-9][0-9]{7,14}" required maxlength="16"></label>
+          <label class="check"><input name="consent" type="checkbox"> SMS consent confirmed</label>
+          <label class="check"><input name="opted_out" type="checkbox"> Patient has opted out</label>
+          <p class="muted">No patient directory. The phone is sent only with this appointment; it is not displayed in the queue. Use fictional records in staging.</p>
+          <button type="submit">Save appointment</button>
+        </form>
+        <div class="filters" role="group" aria-label="Filter appointments"><button class="filter active" data-filter="all" aria-pressed="true">All</button><button class="filter" data-filter="pending" aria-pressed="false">Pending</button><button class="filter" data-filter="completed" aria-pressed="false">Completed</button><button class="filter" data-filter="no_show" aria-pressed="false">No Show</button><button class="filter" data-filter="today" aria-pressed="false">Today's Appointments</button></div>
+        <p id="data-mode" class="muted">No data available yet.</p><p id="updated" class="muted"></p>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Reference</th><th scope="col">Appointment</th><th scope="col">Status</th><th scope="col">Review SMS</th><th scope="col">Actions</th></tr></thead><tbody id="appointments"></tbody></table></div>
+        <p id="empty" class="empty">Select a clinic and refresh.</p>
+        <p class="muted">Completing an appointment does not send an SMS. Review requests require a separate action, recorded consent and no opt-out. No rating filters.</p>
+      </section>
+      <section class="panel activity"><h2>Activity</h2><p class="muted">Backend events only; timestamps use this device's local timezone.</p><ul id="events"></ul></section>
+    </section>
+    <noscript><p class="notice">JavaScript is required. No operational access is available.</p></noscript>
+  </main>
+</body>
+</html>
